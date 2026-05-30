@@ -19,13 +19,26 @@ esac
 # Check and install CMake if needed
 echo "Checking CMake version..."
 if ! command -v cmake &> /dev/null; then
-    echo "CMake not found. Installing via Homebrew..."
-    brew install cmake
+    if command -v brew &> /dev/null; then
+        echo "CMake not found. Installing via Homebrew..."
+        brew install cmake
+    else
+        echo "CMake not found. Please install CMake (3.5+)."
+        exit 1
+    fi
 else
-    CMAKE_VERSION=$(cmake --version | head -n1 | cut -d" " -f3)
-    if [[ "$CMAKE_VERSION" < "3.5" ]]; then
-        echo "CMake version $CMAKE_VERSION is too old. Updating via Homebrew..."
-        brew upgrade cmake
+    CMAKE_VERSION=$(cmake --version | head -n1 | awk '{print $3}')
+    LOWEST=$(printf '%s\n' "$CMAKE_VERSION" "3.5" | sort -V | head -n1)
+    if [ "$LOWEST" = "$CMAKE_VERSION" ] && [ "$CMAKE_VERSION" != "3.5" ]; then
+        if command -v brew &> /dev/null; then
+            echo "CMake version $CMAKE_VERSION is too old. Updating via Homebrew..."
+            brew upgrade cmake
+        else
+            echo "CMake version $CMAKE_VERSION is too old (needs 3.5+). Please update CMake manually."
+            exit 1
+        fi
+    else
+        echo "CMake version $CMAKE_VERSION is OK."
     fi
 fi
 
@@ -50,6 +63,7 @@ echo "Building Next.js application..."
 pnpm run build
 
 # Set environment variables for the build
+export APPIMAGELAUNCHER_DISABLE=1
 
 echo "Building Tauri app..."
 pnpm run tauri build

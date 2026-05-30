@@ -175,6 +175,7 @@ echo -e "${BLUE}Building complete Tauri application...${NC}"
 echo ""
 
 # NO_STRIP true due to issues with bundling appImage
+export APPIMAGELAUNCHER_DISABLE=1
 NO_STRIP=true $PKG_MGR run tauri:build
 
 if [ $? -eq 0 ]; then

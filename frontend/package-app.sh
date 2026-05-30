@@ -15,6 +15,7 @@ echo "Building Next.js app..."
 pnpm build
 
 echo "Building Tauri app..."
+export APPIMAGELAUNCHER_DISABLE=1
 pnpm tauri build
 
 echo "App packaging complete! Check src-tauri/target/release/bundle for the packaged app."

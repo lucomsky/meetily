@@ -80,6 +80,7 @@
     },
     "bundle": {
         "active": true,
+        "category": "Utility",
         "targets": [
             "deb",
             "appimage",
@@ -99,7 +100,7 @@
         ],
         "externalBin": [
             "binaries/llama-helper",
-            "binaries/ffmpeg"
+            "binaries/meetily-ffmpeg"
         ],
         "macOS": {
             "entitlements": "entitlements.plist",

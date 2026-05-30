@@ -29,6 +29,16 @@ fn find_ffmpeg_path_internal() -> Option<PathBuf> {
     // ============================================================
     if let Ok(exe_path) = std::env::current_exe() {
         if let Some(exe_folder) = exe_path.parent() {
+            #[cfg(not(windows))]
+            let bundled_renamed = exe_folder.join("meetily-ffmpeg");
+            #[cfg(windows)]
+            let bundled_renamed = exe_folder.join("meetily-ffmpeg.exe");
+
+            if bundled_renamed.exists() && bundled_renamed.is_file() {
+                debug!("Found bundled meetily-ffmpeg: {:?}", bundled_renamed);
+                return Some(bundled_renamed);
+            }
+
             let bundled = exe_folder.join(EXECUTABLE_NAME);
             if bundled.exists() && bundled.is_file() {
                 debug!("Found bundled ffmpeg: {:?}", bundled);
